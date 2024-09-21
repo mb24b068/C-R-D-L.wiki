@@ -1,64 +1,64 @@
 Startröhren 
 
-TU – Space Team				  RT-01 [Rakete Triebwerksgesteuertee Landung] 
+Two – Space Team				  RT-01 [Rocket Engine-Guided Landing] 
 
   
 
  
 
-Idee 
+Idea 
 
  
 
  
 
-1. Pläne 
+1. Plans 
 
   
 
-Raketenstruktur 
+Structure 
 
  
 
-Rumpf Kohlefaser Rohr mit einem Durchmesser von etwa 5-10 cm und einer Länge 		von etwa 1,5-2 Metern  
+Trunk Carbon fiber tube with a diameter of about 5-10 cm and a length 		of about 1.5-2 meters  
 
-Stabilisatoren PLA für die Flossen (Stabilisatoren), stabil genug, um die Rakete 		während des Flugs zu stabilisieren 
+Stabilizers PLA for the fins (stabilizers), stable enough to hold the rocket 		stabilize during flight 
 
-Triebwerk Kombiniertes Schubtriebwerk, das 1,5 – 2 kW 
+Engine Combined thrust engine, which produces 1.5 – 2 kW 
 
   
 
-Landungssystem 
+Landing system 
 
  
 
-Triebwerksgesteuerte Landung Ähnlich wie bei SpaceX kleines 	Rückkehrtriebwerk 	intigriert, dass die Rakete bei der Landung abbremst. 
+Engine-controlled landing Similar to SpaceX, small 	Return engine 	that the rocket slows down during landing. 
 
-Verstärkung Struktur der Rakete den Belastungen während der Landung 			standhalten. 
+Reinforcement Structure of the rocket the loads during landing 			defy. 
 
   
 
-2. Steuerung Code 
+2. Control Code 
 
  
 
-Dieser Code steuert einen [Servo-Motor_01], der die Flossen der Rakete bewegen könnte, um die Flugrichtung zu ändern. 
+This code controls a [servo Motor_01] that could move the rocket's fins to change the direction of flight. 
 
  
 
    
 
-  #include <Servo.h> // Für Servomotoren zur Steuerung der Flossen 
+  #include <Servo.h> // For servo motors to control the fins 
 
    
 
-  Servo servoFlossen; // Definiere einen Servo für die Flossensteuerung 
+  servo servofins; Define a servo for fin control 
 
    
 
   void setup() { 
 
-    servoFlossen.attach(9); // Servomotor an Pin 9 anschließen 
+    servofins.attach(9); Connect the servo motor to pin 9 
 
   } 
 
@@ -66,17 +66,17 @@ Dieser Code steuert einen [Servo-Motor_01], der die Flossen der Rakete bewegen k
 
   void loop() { 
 
-    // Flossenposition ändern 
+    Change fin position 
 
-    for (int pos = 0; pos <= 180; pos += 1) { // Bewege Flossen von 0° bis 180° 
+    for (int pos = 0; pos <= 180; pos += 1) { // Move fins from 0° to 180° 
 
       servoFlossen.write(pos); 
 
-      delay(15); // Warte 15ms für die Servo-Positionierung 
+      delay(15); Wait 15ms for servo positioning 
 
     } 
 
-    for (int pos = 180; pos >= 0; pos -= 1) { // Bewege Flossen von 180° bis 0° 
+    for (int pos = 180; pos >= 0; pos -= 1) { // Move fins from 180° to 0° 
 
       servoFlossen.write(pos); 
 
@@ -90,49 +90,49 @@ Dieser Code steuert einen [Servo-Motor_01], der die Flossen der Rakete bewegen k
 
   
 
-3. Stückliste 
+3. BOM 
 
   
 
-Rumpf 		Kohlefaser-Rohr (1,5-2m lang, Ø5-10 cm) 
+Trunk 		Carbon fiber tube (1.5-2m long, Ø5-10 cm) 
 
-Flossen 		PLA für die Stabilisatoren 
+Fins 		PLA for the stabilizers 
 
-Triebwerk 		Feststoffraketentriebwerk oder kombinierter Schubtriebwerk 
+Engine 		Solid rocket engine or combined thruster engine 
 
-Steuerung 		Arduino-Board, Servomotoren 
+Control 		Arduino Board, Servo Motors 
 
-Batterie 		Für Arduino und Servomotoren 
+Battery 		For Arduino and servo motors 
 
-Sensoren 		Gyroskop und Beschleunigungssensoren zur Stabilisierung 
+Sensors 		Gyroscope and accelerometers for stabilization 
 
-Landungssystem	Rückkehrtriebwerk oder spezielle Halterungen 
-
-  
-
-4. Kostenliste 
+Landing system	Return engine or special brackets 
 
   
 
-Kohlenfaser-Rohr 						€ 100 
+4. Cost list 
+
+  
+
+Carbon Fiber Tube 						€ 100 
 
 PLA-Filament Flossen					€ 20-30  
 
-Triebwerk 							€ 200-300 
+Engine 							€ 200-300 
 
 Arduino Board 						€ 20-30  
 
-Servomotoren 						€ 10-20 / Stück 
+Servo motors 						€ 10-20 / Piece 
 
-Batterie 							€ 10-20  
+Battery 							€ 10-20  
 
-Sensoren 							€ 30-50  
+Sensors 							€ 30-50  
 
-Sonstiges Zubehör (Kabel, Verbindungselemente, etc.) 	€ 20-30  
+Other accessories (cables, fasteners, etc.) 	€ 20-30  
 
   
 
-Gesamtkosten:						€ 400-600  
+Total costs:						€ 400-600  
 
   
 
@@ -140,178 +140,178 @@ Gesamtkosten:						€ 400-600
 
   
 
-Triebwerksgesteuerte Landung Das Rückkehrtriebwerk sollte präzise gesteuert 		werden können, um eine sanfte Landung zu ermöglichen. Eine Kombination 		aus GPS und IMU (Inertial Measurement Unit) könnte dir helfen, die Landung 		zu steuern. 
+Engine-controlled landing The return engine should be precisely controlled. 		to enable a soft landing. A combination 		of GPS and IMU (Inertial Measurement Unit) could help you to make the landing 		. 
 
-Modularer Aufbau Gestalte die Rakete so, dass du verschiedene Module einfach 		austauschen oder verbessern kannst. 
+Modular design Design the rocket so that you can easily create different modules 		. 
 
-Energieeffizienz Überlege, wie du die Energieversorgung und -nutzung optimieren		kannst, um das Gewicht der Rakete zu minimieren. 
+Energy efficiency Think about how you can optimize energy supply and use		to minimize the weight of the rocket. 
 
   
 
  
-Das Gewicht deiner Rakete mit kombiniertem Schubantrieb (d.h. ein Raketenmotor, der sowohl Schub als auch die Steuerung für die Landung bietet) wird von mehreren Faktoren beeinflusst.  
+The weight of your combined thrust rocket (i.e. a rocket engine that provides both thrust and control for landing) is affected by several factors.  
 
-Faktoren, die das Gewicht beeinflussen 
+Factors that affect weight 
 
-1. Rumpfmaterial Kohlenfaser: Sehr leicht und stark. Der Rumpf einer Rakete mit 		einem Durchmesser von etwa 5-10 cm und einer Länge von 1,5-2 Metern 		könnte zwischen 200-500 g wiegen, abhängig von der Wandstärke und 		Konstruktion. 
-
-  
-
-2. Flossen (Stabilisatoren) PLA: Diese sind relativ leicht. Flossen für eine Rakete 		dieser 	Größe könnten etwa 50-100 g wiegen. 
+1. Rumpfmaterial Carbon fiber: Very light and strong. The fuselage of a rocket with 		a diameter of about 5-10 cm and a length of 1.5-2 meters 		could weigh between 200-500g, depending on the wall thickness and 		Construction. 
 
   
 
-	 
-
-3. Triebwerk 	Kombinierter Schubantrieb:Der Gewicht eines solchen Triebwerks 		kann variieren, aber typischerweise wiegt ein kleiner kombinierter 			Schubtriebwerk, der für diese Rakete geeignet ist, etwa 200-500 g. Dies ist 		schwerer als ein eines Feststofftriebwerk, da es zusätzliche Komponenten 		für die Steuerung und Landung enthält. 
+2. Fins (stabilizers) PLA: These are relatively light. Fins for a rocket 		this 	Size could weigh about 50-100g. 
 
   
-
-4. Elektronik  Arduino und Sensoren: Die elektronische Steuerung inklusive 			Arduino, Servomotoren und Sensoren wird etwa 100-200 g wiegen. 
-
-  
-
-5. Stromversorgung 50-100 g, abhängig von der Kapazität und Art der Batterien. 
-
-  
-
-6. Weitere Komponenten Montagematerial, Befestigungen, etc.:  50-100 g. 
-
-  
-
-Geschätztes Gesamtgewicht	[Gramm] 
-
-  
-
-Rupf					200-500  
-
-Flossen				50-100   
-
-Triebwerk 				200-500  
-
-Elektrotechnik			100-200  
-
-Batterieen  				50-100  
-
-Weitere Komponenten 		50-100  
-
-  
-
-Gesamt				650 - 1500   
-
-  
-
-Zusätzliche Überlegungen 
-
-  
-
-Sicherheit Die Sicherheit beim Betrieb eines Raketenmotors ist entscheidend. Alle 	Komponenten sicher befestigen und die Rakete strukturell stabilisieren. 
-
-Landungssystem Das Rückkehrtriebwerk für die Landung wird das Gewicht		erhöhen, aber auch das Gewicht der Rakete zu reduzieren, da die Rakete 		eventuell einen Teil ihrer Startmasse während des Flugs verliert. [Nicht 		möglich] 
-
-Die genaue Gewichtszusammensetzung hängt von den spezifischen Komponenten und deren Ausführungen ab. Es könnte hilfreich sein, eine detaillierte Berechnung und Simulation durchzuführen, um das endgültige Gewicht genauer zu bestimmen. 
 
  
-Das Design eines kombinierten Schubtriebwerks für eine Rakete ist eine anspruchsvolle Aufgabe, da es mehrere Funktionen vereinen muss: Schub für den Aufstieg, Kontrolle für die Stabilität und gegebenenfalls eine Rückkehrfunktion für die Landung. Hier sind die grundlegenden Schritte und Überlegungen für den Bau eines solchen Triebwerks: 
 
-1. Konzept und Design 
+3. Engine 	Combined thrust drive:The weight of such an engine 		can vary, but typically a small combined 			thrust engine suitable for this rocket, about 200-500 g. This is 		heavier than a solid propellant engine, as it has additional components 		for steering and landing. 
 
-Zweck 
+  
 
-Start		Erzeugt genügend Schub, um die Rakete auf 1 km Höhe zu bringen. 
+4. Electronics  Arduino and sensors: Electronic control included 			Arduino, servo motors and sensors will weigh about 100-200 g. 
 
-Stabilität	 Ermöglicht die Steuerung der Rakete während des Fluges. 
+  
 
-Landung	 Steuert die Landung ohne Fallschirm. 
+5. Power supply 50-100g, depending on the capacity and type of batteries. 
 
-Schlüsselfunktionen: 
+  
 
-Schubregelung  Der Hauptantrieb sollte leistungsstark genug sein, um die Rakete in die Luft zu bringen. 
+6. Other components mounting material, fasteners, etc.: 50-100 g. 
 
-Gimbaling: Eine Möglichkeit zur Steuerung der Richtung des Schubs (z.B. durch Verstellung des Schubvektors). 
+  
 
-Landetriebwerk: Ein kleinerer Motor oder eine Düse, um die Rakete beim Fall abzufangen. 
+Estimated total weight	[grams] 
 
-2. Komponenten 
+  
 
-Hauptantrieb: 
+Pluck					200-500  
 
-Typ: Ein Feststoffraketentriebwerk oder ein Flüssigkeitsraketentriebwerk könnte verwendet werden, wobei ein Flüssigkeitsantrieb in der Regel komplexer ist. 
+Fins				50-100   
 
-Größe: Für eine Rakete dieser Größe könnte ein Schubbereich von 1-2 kN (Kilonewton) geeignet sein. 
+Engine 				200-500  
 
-Schubregelungssystem: 
+Electrical engineering			100-200  
 
-Gimbaling Mechanismus: Dies ermöglicht das Neigen des Triebwerks, um die Flugrichtung zu ändern. Du könntest Servomotoren oder mechanische Steuerungen verwenden. 
+Batteries  				50-100  
 
-Kraftstoffpumpe und Steuerung: Bei Flüssigkeitsantrieben sind eine Kraftstoffpumpe und Präzisionssteuerungen erforderlich. 
+Other components 		50-100  
 
-Landetriebwerk: 
+  
 
-Typ: Ein kleiner Rückkehrtriebwerk (z.B. ein kleiner Feststoffmotor) oder eine einstellbare Düse. 
+Total				650 - 1500   
 
-Position: Integriere es so, dass es beim Landevorgang präzise gesteuert werden kann. 
+  
 
-3. Design und Bau 
+Additional Considerations 
 
-Schubtriebwerk: 
+  
 
-Design: Berechne die Größe und das Schubprofil basierend auf dem Gewicht deiner Rakete und dem gewünschten Schub. 
+Safety Safety in the operation of a rocket motor is crucial. All 	Securely attach components and structurally stabilize the rocket. 
 
-Materialwahl: Verwende hitzebeständige Materialien für das Triebwerk, wie z.B. spezielle Legierungen oder Verbundstoffe. 
+Landing system The return engine for landing will reduce the weight		but also to reduce the weight of the rocket, as the rocket 		may lose part of its take-off mass during flight. [Not 		possible] 
 
-Herstellung: Baue oder kaufe ein Triebwerk, das den Anforderungen entspricht. Du kannst bestehende Modellraketentriebwerke modifizieren oder anpassen. 
+The exact weight composition depends on the specific components and their designs. It might be helpful to perform a detailed calculation and simulation to determine the final weight more accurately. 
+
+ 
+The design of a combined thruster engine for a rocket is a challenging task, as it must combine several functions: thrust for ascent, control for stability and, if necessary, a return function for landing. Here are the basic steps and considerations for building such an engine: 
+
+1. Concept and design 
+
+Purpose 
+
+Start		Generates enough thrust to propel the rocket to 1 km altitude. 
+
+Stability	 Allows you to control the rocket during flight. 
+
+Landing	 Controls the landing without a parachute. 
+
+Key features: 
+
+Thrust control  The main engine should be powerful enough to get the rocket into the air. 
+
+Gimbaling: A way to control the direction of thrust (e.g. by adjusting the thrust vector). 
+
+Landing engine: A smaller engine or nozzle to intercept the rocket as it falls. 
+
+2. Components 
+
+Main Drive: 
+
+Type: A solid rocket engine or a liquid rocket engine could be used, with a liquid propulsion system usually being more complex. 
+
+Size: For a rocket of this size, a thrust range of 1-2 kN (kilonewtons) could be suitable. 
+
+Thrust control system: 
+
+Gimbaling mechanism: This allows the engine to tilt to change the direction of flight. You could use servo motors or mechanical controls. 
+
+Fuel pump and control: Liquid drives require a fuel pump and precision controls. 
+
+Landing engine: 
+
+Type: A small return engine (e.g. a small solid fuel engine) or an adjustable nozzle. 
+
+Position: Integrate it so that it can be precisely controlled during the landing process. 
+
+3. Design and construction 
+
+Thruster engine: 
+
+Design: Calculate the size and thrust profile based on the weight of your rocket and the thrust you want. 
+
+Material choice: Use heat-resistant materials for the engine, such as special alloys or composites. 
+
+Crafting: Build or buy an engine that meets the requirements. You can modify or adapt existing model rocket engines. 
 
 Gimbaling-System: 
 
-Mechanismus: Entwerfe einen Mechanismus, der das Triebwerk in verschiedene Richtungen neigen kann. 
+Mechanism: Design a mechanism that can tilt the engine in different directions. 
 
-Steuerung: Integriere Servomotoren oder einen elektrischen Antrieb für die Bewegung. 
+Control: Integrate servo motors or an electric drive for movement. 
 
-Landetriebwerk: 
+Landing engine: 
 
-Design: Entwerfe ein separates Landetriebwerk oder eine Düse, die während des Abstiegs aktiviert wird. 
+Design: Design a separate landing engine or nozzle that activates during the descent. 
 
-Integration: Stelle sicher, dass es sicher und zuverlässig während des Fluges und der Landung funktioniert. 
+Integration: Make sure it works safely and reliably during flight and landing. 
 
-4. Steuerung und Integration 
+4. Control and integration 
 
-Steuerungssystem: 
+Control system: 
 
-Arduino: Programmiere das Arduino-Board, um das Gimbaling-System und das Landetriebwerk zu steuern. Du benötigst Sensoren wie Gyroskope und Beschleunigungsmesser, um die Stabilität der Rakete zu überwachen. 
+Arduino: Program the Arduino board to control the gimbal system and the landing engine. You'll need sensors like gyroscopes and accelerometers to monitor the stability of the rocket. 
 
-Software: Entwickle Software, die die Steuerung des Gimbals und die Aktivierung des Landetriebwerks basierend auf der aktuellen Fluglage und Höhe regelt. 
+Software: Develop software that regulates the control of the gimbal and the activation of the landing engine based on the current attitude and altitude. 
 
-Tests und Anpassungen: 
+Tests and adjustments: 
 
-Prototyping: Baue und teste den Prototyp deines Triebwerks und des Steuerungssystems. 
+Prototyping: Build and test the prototype of your engine and control system. 
 
-Feinabstimmung: Stelle sicher, dass alle Komponenten zuverlässig zusammenarbeiten und passe die Konstruktion nach den Testergebnissen an. 
+Fine-tuning: Make sure all components work together reliably and adjust the design according to the test results. 
 
-5. Sicherheitsaspekte 
+5. Security Considerations 
 
-Sicherheit: Da es sich um ein komplexes System handelt, achte auf Sicherheitsvorkehrungen bei der Handhabung und dem Testen des Triebwerks. Berücksichtige Schutzmaßnahmen für dich selbst und andere. 
+Safety: Since this is a complex system, pay attention to safety precautions when handling and testing the engine. Consider protective measures for yourself and others. 
 
-Das Bau eines kombinierten Schubtriebwerks ist eine anspruchsvolle Aufgabe und erfordert fundierte Kenntnisse in der Raketenwissenschaft und Technik. Es könnte hilfreich sein, sich mit Experten oder erfahrenen Raketenbauern auszutauschen und, falls möglich, professionelle Beratung oder Unterstützung in Anspruch zu nehmen. 
-
- 
- 
+Building a combined thruster engine is a challenging task and requires in-depth knowledge of rocket science and engineering. It might be helpful to engage with experts or experienced rocket builders and, if possible, seek professional advice or support. 
 
  
-
-Entwurf 
+ 
 
  
 
- 1. Berechnung des benötigten Schubs 
+Draft 
+
+ 
+
+ 1. Calculation of the required thrust 
 
   
 
-Notwendiger Schub 1,5 x der Masse. (Gewicht des zu befördernden Objekts + “Haftreibung” x 1,5 (Sicherheitskoifizient). 
+Necessary thrust 1.5 x of mass. (Weight of the object to be transported + "static friction" x 1.5 (safety coificcient). 
 
    
 
-2. Raketengrundgleichung (Tsiolkovsky-Gleichung) 
+2. Basic rocket equation (Tsiolkovsky equation) 
 
  
 
@@ -319,25 +319,25 @@ Notwendiger Schub 1,5 x der Masse. (Gewicht des zu befördernden Objekts + “Ha
 
  
 
-Delta v ist Bezug zwischen der Ausgangsgeschwindigkeit und die logarithmische Abhängigheit von der Masse beim Start bis um punk z=1000m. Der Treibstoff   [Ethanol / N2O (30% / 70%) wird durch je Düse, je Kammer linear abgegeben (Grund: Druckanpassung zwischen Ethanol 5-7 Bar und N2O 70-80 Bar)  
+Delta v is the relationship between the initial velocity and the logarithmic dependence on the mass at the start up to point z=1000m. The fuel [ethanol / N2O (30% / 70%) is delivered linearly through each nozzle, per chamber (reason: pressure adjustment between ethanol 5-7 bar and N2O 70-80 bar)  
 
  
 
  
 
-Um die Geschwindigkeit zu berechnen, die die Rakete benötigt, um die gewünschte Höhe von 1000 m zu erreichen, nutzen wir die Raketengrundgleichung. 
+To calculate the speed that the rocket needs to reach the desired altitude of 1000 m, we use the basic rocket equation. 
 
-Raketengrundgleichung: 
-
-  
+Rocket basic equation: 
 
   
 
-Die Endmasse \( m_f \) ist die Masse der Rakete ohne Treibstoff, während \( m_0 \) die Startmasse der Rakete ist, die den Treibstoff enthält. 
+  
+
+The final mass \( m_f \) is the mass of the rocket without fuel, while \( m_0 \) is the launch mass of the rocket containing the fuel. 
 
   
 
-### Umstellen der Gleichung nach \( \frac{m_0}{m_f} \): 
+### Changing the equation to \( \frac{m_0}{m_f} \): 
 
 \[ 
 
@@ -353,9 +353,9 @@ m_0 = m_f \cdot e^{\frac{\Delta v}{v_e}}
 
   
 
-### Beispiel: 
+### Example: 
 
-Wenn die gewünschte Geschwindigkeitszunahme \( \Delta v = 400 \, \text{m/s} \) und die Ausströmgeschwindigkeit \( v_e = 2000 \, \text{m/s} \) beträgt, dann: 
+If the desired velocity increase is \( \Delta v = 400 \, \text{m/s} \) and the outflow velocity \( v_e = 2000 \, \text{m/s} \), then: 
 
 \[ 
 
@@ -371,7 +371,7 @@ m_0 = m_f \cdot e^{0{,}2} = m_f \cdot 1{,}2214
 
   
 
-Das bedeutet, dass die Startmasse der Rakete \( m_0 \) etwa **22,14 %** größer sein muss als die Endmasse \( m_f \). 
+This means that the launch mass of the rocket \( m_0 \) must be about **22.14 %** greater than the final mass \( m_f \). 
 
   
 
@@ -379,11 +379,11 @@ Das bedeutet, dass die Startmasse der Rakete \( m_0 \) etwa **22,14 %** größer
 
   
 
-## **3. Berechnung der Treibstoffmasse** 
+## **3. Calculation of fuel mass** 
 
   
 
-Die Treibstoffmasse \( m_{fuel} \) ergibt sich aus der Differenz zwischen der Startmasse \( m_0 \) und der Endmasse \( m_f \): 
+The fuel mass \( m_{fuel} \) is the difference between the starting mass \( m_0 \) and the final mass \( m_f \): 
 
 \[ 
 
@@ -391,7 +391,7 @@ m_{fuel} = m_0 - m_f
 
 \] 
 
-Setze die berechneten Werte für \( m_0 \) ein: 
+Substitute the calculated values for \( m_0 \): 
 
 \[ 
 
@@ -399,7 +399,7 @@ m_{fuel} = m_f \cdot \left( e^{\frac{\Delta v}{v_e}} - 1 \right)
 
 \] 
 
-Mit \( e^{\frac{\Delta v}{v_e}} = 1{,}2214 \): 
+With \( e^{\frac{\Delta v}{v_e}} = 1{,}2214 \): 
 
 \[ 
 
@@ -409,9 +409,9 @@ m_{fuel} = m_f \cdot (1{,}2214 - 1) = m_f \cdot 0{,}2214
 
   
 
-### Zusammenfassung der Treibstoffmasse: 
+### Summary of fuel mass: 
 
-Die Treibstoffmasse beträgt etwa \( 22{,}14 \% \) der Endmasse der Rakete \( m_f \). 
+The fuel mass is about \( 22{,}14 \% \) of the final mass of the rocket \( m_f \). 
 
   
 
@@ -419,15 +419,15 @@ Die Treibstoffmasse beträgt etwa \( 22{,}14 \% \) der Endmasse der Rakete \( m_
 
   
 
-## **4. Treibstoffaufteilung (Ethanol und Lachgas)** 
+## **4. Fuel distribution (ethanol and nitrous oxide)** 
 
   
 
-Angenommen, der Treibstoff besteht aus Ethanol als Brennstoff und Lachgas als Oxidationsmittel, können wir die Masse von Brennstoff und Oxidationsmittel anhand ihrer Mischungsverhältnisse aufteilen. 
+Assuming that the fuel consists of ethanol as the fuel and nitrous oxide as the oxidizer, we can divide the mass of the fuel and the oxidizer based on their mixing ratios. 
 
   
 
-Angenommen, die Mischung besteht aus **30 % Brennstoff (Ethanol)** und **70 % Oxidationsmittel (Lachgas)**: 
+Suppose the mixture consists of **30% fuel (ethanol)** and **70% oxidant (nitrous oxide)**: 
 
 \[ 
 
@@ -447,11 +447,11 @@ m_{\text{oxidationsmittel}} = 0{,}7 \cdot m_{fuel}
 
   
 
-## **5. Arduino-Code für Ventilsteuerung und Schubvektorsteuerung** 
+## **5. Arduino Code for Valve Control and Thrust Vector Control** 
 
   
 
-Nun wird der Arduino eingesetzt, um die Ventile für den Treibstoff und das Oxidationsmittel zu steuern sowie die Schubvektorsteuerung über Servos zu ermöglichen. 
+Now the Arduino is used to control the valves for the fuel and the oxidizer as well as to enable thrust vector control via servos. 
 
   
 
@@ -465,7 +465,7 @@ Nun wird der Arduino eingesetzt, um die Ventile für den Treibstoff und das Oxid
 
   
 
-// Servos für Gimbal (Schubvektorsteuerung) 
+Servos for gimbal (thrust vector control) 
 
 Servo servoPitch; 
 
@@ -473,33 +473,33 @@ Servo servoYaw;
 
   
 
-// Ventilsteuerung für Treibstoff und Oxidationsmittel 
+Valve control for fuel and oxidizer 
 
-int treibstoffVentil = 3;   // Pin für Ethanol-Ventil 
+int fuelValve = 3;   Pin for Ethanol Valve 
 
-int oxidationsVentil = 4;   // Pin für Lachgas-Ventil 
+int oxidation valve = 4;   Pin for nitrous oxide valve 
 
   
 
 void setup() { 
 
-  // Servos initialisieren 
+  Initializing servos 
 
-  servoPitch.attach(9);  // Servo für Pitch an Pin 9 
+  servoPitch.attach(9);  Servo for pitch to pin 9 
 
-  servoYaw.attach(8);    // Servo für Yaw an Pin 8 
+  servoYaw.attach(8);    Servo für Yaw an Pin 8 
 
    
 
-  // Ventil-Pins als Ausgang definieren 
+  Define valve pins as output 
 
-  pinMode(treibstoffVentil, OUTPUT); 
+  pinMode(fuelvalve, OUTPUT); 
 
   pinMode(oxidationsVentil, OUTPUT); 
 
    
 
-  // Initiale Servo-Position (neutral) 
+  Initial Servo-Position (neutral) 
 
   servoPitch.write(90); 
 
@@ -507,9 +507,9 @@ void setup() {
 
    
 
-  // Ventile zu Beginn schließen 
+  Close valves at the beginning 
 
-  digitalWrite(treibstoffVentil, LOW); 
+  digitalWrite(fuelvalve, LOW); 
 
   digitalWrite(oxidationsVentil, LOW); 
 
@@ -519,21 +519,21 @@ void setup() {
 
 void loop() { 
 
-  // Startbedingung (z.B. Countdown erreicht) 
+  Start condition (e.g. countdown reached) 
 
-  if (/* Bedingung für Start */) { 
+  if (/* Condition for Start */) { 
 
-    // Treibstoff- und Oxidationsmittel-Ventile öffnen 
+    Open fuel and oxidizer valves 
 
-    digitalWrite(treibstoffVentil, HIGH); 
+    digitalWrite(fuelvalve, HIGH); 
 
     digitalWrite(oxidationsVentil, HIGH); 
 
   } else { 
 
-    // Ventile schließen, wenn Bedingung nicht erfüllt 
+    Valves close when condition is not met 
 
-    digitalWrite(treibstoffVentil, LOW); 
+    digitalWrite(fuelvalve, LOW); 
 
     digitalWrite(oxidationsVentil, LOW); 
 
@@ -541,15 +541,15 @@ void loop() {
 
   
 
-  // Schubvektorsteuerung für Stabilität 
+  Thrust vector control for stability 
 
-  int pitchPos = /* Berechnung der Pitch-Position */; 
+  int pitchPos = /* Calculation of pitch position */; 
 
-  int yawPos = /* Berechnung der Yaw-Position */; 
+  int yawPos = /* Yaw position calculation */; 
 
    
 
-  // Gimbal-Servos ansteuern 
+  Control gimbal servos 
 
   servoPitch.write(pitchPos); 
 
@@ -557,7 +557,7 @@ void loop() {
 
    
 
-  delay(20);  // Kurze Wartezeit für Stabilität 
+  delay(20);  Short waiting time for stability 
 
 } 
 
@@ -565,11 +565,11 @@ void loop() {
 
   
 
-### Funktionen des Codes: 
+### Functions of the code: 
 
-- **Ventilsteuerung**: Öffnet und schließt die Ventile für Ethanol und Lachgas, um den Schub zu starten und zu stoppen. 
+- **Valve Control**: Opens and closes the valves for ethanol and nitrous oxide to start and stop the thrust. 
 
-- **Gimbal-Steuerung**: Bewegt die Servos, um den Schubvektor zu ändern und die Rakete zu stabilisieren. 
+- **Gimbal Control**: Moves the servos to change the thrust vector and stabilize the rocket. 
 
   
 
@@ -585,17 +585,17 @@ void loop() {
 
  
 
-. Grundlegende Komponenten 
+. Basic Components 
 
-Treibstofftank 
+Fuel tank 
 
  (Ethanol 30%)	3-5 bar 
 
-Material: Aluminium 7075 oder Titan 
+Material: Aluminum 7075 or titanium 
 
 Oxidator-Tank (N₂O 70%)	50-70 bar 
 
-Material: Hochfestes Aluminium oder kohlefaserverstärkte Kunststoffe 
+Material: High-strength aluminum or carbon fiber reinforced plastics 
 
  
  
@@ -604,7 +604,7 @@ Brennkammer
 Inconel / Metal 316L 
 Was ist Material 316L? 
 
-Die Legierung 1.4404 oder 316L ist ein austenitischer rostfreier Stahl des Typs AISI 316, der aufgrund seines hohen Chrom- und Molybdängehalts in Verbindung mit einem niedrigen Kohlenstoffgehalt eine sehr gute Korrosionsbeständigkeit aufweist. 
+Alloy 1.4404 or 316L is an austenitic AISI 316 stainless steel that has very good corrosion resistance due to its high chromium and molybdenum content combined with a low carbon content. 
 
  
 
@@ -616,20 +616,20 @@ Die Legierung 1.4404 oder 316L ist ein austenitischer rostfreier Stahl des Typs 
 
  
 
-?? Leitungslänge .. düse ??  
+?? Length.. nozzle??  
  
 
 impulsparameter (Isp) 
 
 ??????????????????????????????????????????????????????????????????????????? 
 
-Die maximale Verbrennungstemperatur von Ethanol (C₂H₅OH) und Distickstoffmonoxid (N₂O) hängt von den Mischungsverhältnissen, dem Druck und der Umgebung ab. Wenn wir von einer Mischung aus 30% Ethanol und 70% N₂O ausgehen, können wir eine theoretische Verbrennungstemperatur berechnen. 
+The maximum combustion temperature of ethanol (C₂H₅OH) and nitrous oxide (N₂O) depends on the mixing ratios, pressure, and environment. If we assume a mixture of 30% ethanol and 70% N₂O, we can calculate a theoretical combustion temperature. 
 
   
 
-1. **Reaktionsgleichung**: 
+1. **Reaction equation**: 
 
-   Die theoretische Verbrennung von Ethanol mit N₂O kann durch die folgende Gleichung beschrieben werden: 
+   The theoretical combustion of ethanol with N₂O can be described by the following equation: 
 
   
 
@@ -643,38 +643,38 @@ C2 H5 OH+3N2 O→2CO2 +3H2 O+3N2
 
   
 
-2. **Berechnung der Adiabatenflammentemperatur**: 
+2. **Calculation of adiabate flame temperature**: 
 
-   Um die maximale Flammentemperatur (adiabatische Flammentemperatur) zu berechnen, müssen die spezifischen Wärmen der Reaktionsprodukte sowie der Energiegehalt der Reaktanten berücksichtigt werden. Für Ethanol und N₂O beträgt die Verbrennungstemperatur unter Standardbedingungen (1 atm Druck) etwa **2980 K** bis **3100 K**. Diese Werte basieren auf idealen Annahmen ohne Wärmeverluste. 
-
-  
-
-3. **Einfluss des Mischungsverhältnisses**: 
-
-   Bei einem Mischungsverhältnis von 30% Ethanol und 70% N₂O könnte die Temperatur aufgrund des niedrigeren Ethanolgehalts im Vergleich zu reinem Sauerstoff (wie z.B. in der Verbrennung mit reinem O₂) etwas niedriger ausfallen, jedoch immer noch im Bereich von **2500 K bis 2900 K**. 
+   In order to calculate the maximum flame temperature (adiabatic flame temperature), the specific heats of the reaction products and the energy content of the reactants must be taken into account. For ethanol and N₂O, the combustion temperature under standard conditions (1 atm pressure) is about **2980 K** to **3100 K**. These values are based on ideal assumptions with no heat losses. 
 
   
 
-### Einflussfaktoren: 
+3. **Influence of Mixing Ratio**: 
 
-- **Druck**: Bei höheren Drücken kann die Verbrennungstemperatur steigen. 
-
-- **Effizienz der Mischung**: Eine unvollständige Verbrennung würde die Temperatur reduzieren. 
+   With a mixing ratio of 30% ethanol and 70% N₂O, the temperature could be slightly lower due to the lower ethanol content compared to pure oxygen (such as in combustion with pure O₂), but still in the range of **2500 K to 2900 K**. 
 
   
 
-Die exakte Temperatur hängt auch von den Bedingungen in der Brennkammer ab (z.B. Druck, Wärmeverluste). 
+### Influencing factors: 
+
+- **Pressure**: At higher pressures, the combustion temperature can rise. 
+
+- **Efficiency of the mixture**: Incomplete combustion would reduce the temperature. 
 
   
 
-### Quellen: 
+The exact temperature also depends on the conditions in the combustion chamber (e.g. pressure, heat losses). 
+
+  
+
+### Sources: 
 
 - Turns, S. R. *An Introduction to Combustion: Concepts and Applications*, 3rd edition, McGraw-Hill, 2012. 
 
 - NASA CEA (Chemical Equilibrium with Applications) 
  
  
-Der Begriff "Atmosphärendruck" (abgekürzt "atm") bezieht sich auf den Druck, der durch das Gewicht der Luft in der Erdatmosphäre in Meereshöhe erzeugt wird. Dieser Druck beträgt bei Normalbedingungen: 
+The term "atmospheric pressure" (abbreviated "atm") refers to the pressure generated by the weight of the air in the Earth's atmosphere at sea level. This pressure under normal conditions is: 
 
   
 
@@ -682,11 +682,11 @@ Der Begriff "Atmosphärendruck" (abgekürzt "atm") bezieht sich auf den Druck, d
 
   
 
-Der Atmosphärendruck variiert mit der Höhe. Bei Meereshöhe beträgt er etwa 1 atm, aber er nimmt mit zunehmender Höhe ab, weil die Luftdichte und damit das Gewicht der Luftsäule über einem Punkt abnehmen. 
+Atmospheric pressure varies with altitude. At sea level, it is about 1 atm, but it decreases with increasing altitude because the air density and thus the weight of the air column decreases above a point. 
 
   
 
-Wenn in der Raketenanwendung von Verbrennungstemperaturen unter "Standardbedingungen" gesprochen wird, bezieht sich dies auf eine Umgebung bei 1 atm (Meereshöhe). In der Brennkammer einer Rakete können jedoch deutlich höhere Drücke herrschen, wodurch die Verbrennungstemperatur erhöht wird. 
+When rocket applications speak of combustion temperatures under "standard conditions", this refers to an environment at 1 atm (sea level). However, significantly higher pressures can prevail in the combustion chamber of a rocket, which increases the combustion temperature. 
 
  
 
@@ -698,7 +698,7 @@ Wenn in der Raketenanwendung von Verbrennungstemperaturen unter "Standardbedingu
 
  
 
-Gemisch Triebwerk  
-quellen  
+Engine Mixture  
+Sources  
  
  
