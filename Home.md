@@ -40,53 +40,6 @@ Reinforcement Structure of the rocket the loads during landing 			defy.
 
 2. Control Code 
 
- 
-
-This code controls a [servo Motor_01] that could move the rocket's fins to change the direction of flight. 
-
- 
-
-   
-
-  #include <Servo.h> // For servo motors to control the fins 
-
-   
-
-  servo servofins; Define a servo for fin control 
-
-   
-
-  void setup() { 
-
-    servofins.attach(9); Connect the servo motor to pin 9 
-
-  
-
-   
-
-  void loop() { 
-
-    Change fin position 
-
-    for (int pos = 0; pos <= 180; pos += 1) { // Move fins from 0° to 180° 
-
-      servoFlossen.write(pos); 
-
-      delay(15); Wait 15ms for servo positioning 
-
-    } 
-
-    for (int pos = 180; pos >= 0; pos -= 1) { // Move fins from 180° to 0° 
-
-      servoFlossen.write(pos); 
-
-      delay(15); 
-
-    } 
-
-  }  }
-
- 
 
   
 
