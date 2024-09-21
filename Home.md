@@ -60,7 +60,7 @@ This code controls a [servo Motor_01] that could move the rocket's fins to chang
 
     servofins.attach(9); Connect the servo motor to pin 9 
 
-  } 
+  
 
    
 
@@ -84,7 +84,7 @@ This code controls a [servo Motor_01] that could move the rocket's fins to chang
 
     } 
 
-  }  
+  }  }
 
  
 
