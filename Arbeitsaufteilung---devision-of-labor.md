@@ -1,3 +1,63 @@
+Darko 
+
+   - Electrical systems and sensor integration 
+
+   -Tasks 
+
+     - Design and installation of electrical wiring for the rocket's control systems, engine ignition and telemetry. 
+
+     - Integration of sensors (pressure, temperature, accelerometers, gyroscopes) for data collection during flight. 
+
+     - Support with the power supply and battery management of the rocket. 
+
+  
+
+Lukas 
+
+   - Software development and control systems 
+
+   -Tasks 
+
+     - Development of the software to control the gimbal system for a stable flight and landing. 
+
+     - Implementation of flight control algorithms (e.g. PID controllers) for the thrust vector control system. 
+
+     - Creation of a data acquisition system for the acquisition and processing of real-time data from the sensors. 
+
+     - Ensuring communication between the rocket and the ground station for the transmission of telemetry data. 
+
+  
+
+Ramo 
+
+   - Structure design and drive system 
+
+   -Tasks 
+
+     - Design and build the structural components of the rocket to ensure that they can withstand mechanical and thermal stresses. 
+
+     - Development of the propulsion system, including combustion chamber, nozzle and gimbling mechanism. 
+
+     - Integration of all subsystems and ensuring the overall mechanical integrity of the rocket. 
+
+  
+
+Christoph 
+
+   - Fuel handling and safety 
+
+   -Tasks 
+
+     - Selection and handling of fuels (ethanol and N₂O) for the liquid engine in compliance with proper storage and safety regulations. 
+
+     - Support in the development of the combustion process to ensure efficient fuel blending and combustion. 
+
+     - Monitoring the chemical stability of the materials that come into contact with the fuel and combustion gases. 
+
+ 
+
+ 
+
 Darko
    - Elektrische Systeme und Sensorintegration
    - Aufgaben
